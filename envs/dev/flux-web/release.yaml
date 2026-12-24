@@ -1,0 +1,37 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: HelmRepository
+metadata:
+  name: flux-web-nginx
+  namespace: flux-system
+spec:
+  interval: 10m
+  type: oci
+  url: oci://registry-1.docker.io/bitnamicharts
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: flux-web-nginx
+  namespace: flux-system
+spec:
+  chart:
+    spec:
+      chart: nginx
+      sourceRef:
+        kind: HelmRepository
+        name: flux-web-nginx
+      version: 25.2.22
+  install:
+    createNamespace: true
+  interval: 5m
+  releaseName: flux-web-nginx
+  targetNamespace: enbuild-apps
+  valuesFrom:
+  - kind: ConfigMap
+    name: flux-web-values
+    valuesKey: values.yaml
+  - kind: Secret
+    literal: true
+    name: flux-web-secrets-2547f193
+    targetPath: commonAnnotations.smoke
+    valuesKey: commonAnnotations.smoke
