@@ -13,3 +13,4 @@ namespace: flux-system
 resources:
 - release.yaml
 - secrets.enc.yaml
+# hand edit to check ENBUILD reports it
